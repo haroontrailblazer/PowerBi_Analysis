@@ -171,7 +171,7 @@ export function mountField(d: RawPosts): void {
       ctx.fillStyle = COLORS.ink;
       ctx.font = `600 ${small ? 13 : 16}px "Geist Variable", system-ui, sans-serif`;
       ctx.fillText(b.name, b.x, b.y + (small ? 22 : 28));
-      ctx.font = `300 ${small ? 25 : 50}px "Newsreader Variable", Georgia, serif`;
+      ctx.font = `560 ${small ? 25 : 50}px "Newsreader Variable", Georgia, serif`;
       ctx.fillText(short(b.avg), b.x - (small ? 0 : 2), b.y + (small ? 47 : 76));
       if (!small) {
         ctx.textAlign = 'right';
@@ -252,7 +252,7 @@ export function mountField(d: RawPosts): void {
     });
   }
   // The number is drawn from the font's own shapes, so wait for the fonts.
-  const fonts = ['700 20px "Geist Variable"', '600 20px "Geist Variable"', '300 20px "Newsreader Variable"'];
+  const fonts = ['700 20px "Geist Variable"', '600 20px "Geist Variable"', '560 20px "Newsreader Variable"'];
   void Promise.allSettled(fonts.map((f) => document.fonts.load(f))).then(() => {
     new ResizeObserver(resize).observe(canvas);
     if (view === 'all') {

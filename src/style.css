@@ -17,8 +17,8 @@ a { color: inherit; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 button:disabled { opacity: 0.4; cursor: default; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-h1, h2 { font-family: var(--serif); font-optical-sizing: auto; font-weight: 300; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
-h2 { font-size: clamp(40px, 5.8vw, 84px); }
+h1, h2 { font-family: var(--serif); font-optical-sizing: auto; font-weight: 560; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
+h2 { font-size: clamp(40px, 5.3vw, 76px); }
 h3 { font-size: 18px; line-height: 1.3; font-weight: 550; letter-spacing: -0.01em; }
 p { text-wrap: pretty; }
 [hidden] { display: none !important; }
@@ -52,14 +52,14 @@ section { padding-block: clamp(64px, 9vw, 128px); }
 .hero .btn.line, .hero .btn.small { background: transparent; border-color: #cfc8c6; color: var(--ink); }
 .hero .btn.line:hover, .hero .btn.small:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 nav { display: flex; align-items: center; gap: 28px; min-height: 76px; }
-.brand { font-family: var(--serif); font-size: 25px; letter-spacing: -0.02em; text-decoration: none; margin-right: auto; white-space: nowrap; }
+.brand { font-family: var(--serif); font-weight: 600; font-size: 25px; letter-spacing: -0.02em; text-decoration: none; margin-right: auto; white-space: nowrap; }
 .links { display: flex; gap: 26px; }
 .links a { font-weight: 550; font-size: 15px; text-decoration: none; padding-block: 10px; }
 .links a:hover { text-decoration: underline; }
 .intro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; padding-block: clamp(20px, 3.4vh, 44px) clamp(20px, 3vh, 36px); }
-h1 { font-size: clamp(46px, 7vw, 108px); }
+h1 { font-size: clamp(38px, 6.3vw, 94px); }
 h1 em { display: block; }
-h1 em, h2 em { font-weight: 300; letter-spacing: -0.04em; }
+h1 em, h2 em { font-weight: 560; letter-spacing: -0.04em; }
 .hero .switch button:hover { background: #f3f1f0; }
 .hero .switch button[aria-pressed='true'] { background: var(--ink); color: #fff; }
 #field { display: block; width: 100%; flex: 1 1 340px; min-height: 340px; max-height: 480px; margin-top: 28px; }
@@ -82,7 +82,7 @@ h1 em, h2 em { font-weight: 300; letter-spacing: -0.04em; }
 #mix .shares { background: #fff; }
 #mix .comments { background: #978986; }
 #mix ul { list-style: none; padding: 0; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 20px clamp(32px, 6vw, 96px); }
-#mix b { display: block; font-size: clamp(34px, 4.4vw, 62px); font-family: var(--serif); line-height: 1.1; font-weight: 300; letter-spacing: -0.03em; }
+#mix b { display: block; font-size: clamp(34px, 4.4vw, 62px); font-family: var(--serif); line-height: 1.1; font-weight: 560; letter-spacing: -0.03em; }
 #mix span { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #d9cfcd; margin-top: 4px; }
 #mix span i { width: 11px; height: 11px; border-radius: 3px; }
 
@@ -98,11 +98,11 @@ h1 em, h2 em { font-weight: 300; letter-spacing: -0.04em; }
 #chips .text { color: var(--ink); }
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; padding-block: 28px 40px; }
 .kpis dt { font-size: 15px; color: var(--soft); }
-.kpis dd { font-size: clamp(34px, 4.4vw, 62px); font-family: var(--serif); font-weight: 300; line-height: 1.1; letter-spacing: -0.03em; }
+.kpis dd { font-size: clamp(34px, 4.4vw, 62px); font-family: var(--serif); font-weight: 560; line-height: 1.1; letter-spacing: -0.03em; }
 .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 60px); }
 .panels > div { display: grid; gap: 34px; align-content: start; }
 .panels h3 { font-size: 15px; color: var(--soft); font-weight: 500; }
-.lead { font-family: var(--serif); font-size: clamp(30px, 2.7vw, 40px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; margin: 2px 0 14px; }
+.lead { font-family: var(--serif); font-size: clamp(30px, 2.7vw, 40px); font-weight: 560; letter-spacing: -0.03em; line-height: 1.1; margin: 2px 0 14px; }
 .lead em { color: var(--red); }
 /* Markers: a stem from the average line to a dot. */
 .bars { position: relative; --name: 98px; --num: 66px; }
@@ -158,7 +158,7 @@ table { border-collapse: collapse; width: 100%; font-size: 15px; }
 .axis { display: flex; justify-content: space-between; margin: 4px 170px 0 230px; font-size: 14px; color: var(--soft); }
 .findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(28px, 4vw, 60px); margin-top: clamp(48px, 6vw, 88px); }
 .findings article { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 12px; }
-.findings h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(27px, 2.5vw, 34px); line-height: 1.08; letter-spacing: -0.02em; }
+.findings h3 { font-family: var(--serif); font-weight: 560; font-size: clamp(27px, 2.5vw, 34px); line-height: 1.08; letter-spacing: -0.02em; }
 .findings p { color: var(--soft); margin-bottom: 8px; }
 .mini { display: grid; grid-template-columns: 84px minmax(0, 1fr) 54px; align-items: center; gap: 6px; height: 34px; font-size: 15px; }
 .mini i { display: block; height: 8px; border-radius: 0 4px 4px 0; background: #b9acaa; }
@@ -216,6 +216,7 @@ footer small { display: block; margin-top: 56px; font-size: 14px; color: #b8aaa7
   #sheet { width: 760px; }
 }
 @media (max-width: 640px) {
+  h1 { font-size: min(10.8vw, 58px); }
   .links { display: none; }
   .hero .btn { flex: none; }
   #field { flex-basis: 380px; min-height: 380px; }
