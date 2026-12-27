@@ -46,6 +46,18 @@ Microsoft Power BI · Data Modeling · Dashboards · Data Analysis · Data Story
 
 <br>
 
+## The Website
+
+The site is a small TypeScript app built with Vite. Its charts read `source/Viral_Social_Media_Trends.csv` at build time; the sentences in `index.html` are written by hand, so update them if the data changes.
+
+```bash
+npm install
+npm run dev      # local development
+npm run build    # type-check and build to dist/
+```
+
+---
+
 ## Project Highlights
 
   * **Interactive Dashboards**: Explore intuitive Power BI dashboards to uncover social media trends. <br>
