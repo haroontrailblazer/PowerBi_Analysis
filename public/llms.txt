@@ -1,0 +1,13 @@
+# PowerBI Analysis
+
+> An interactive Power BI analysis of 5,000 viral social media posts across four platforms, eight regions, six formats and ten hashtags.
+
+## Pages
+
+- [The analysis](https://pbanalysis.haroon.pro/): explore the data, the findings and the report
+
+## About
+
+- [Source code](https://github.com/haroontrailblazer/PowerBi_Analysis)
+- [Case study](https://haroon.pro/work/powerbi): how it was made
+- Built by [Haroon K.M](https://haroon.pro/), AI/ML Engineer in Chennai, India

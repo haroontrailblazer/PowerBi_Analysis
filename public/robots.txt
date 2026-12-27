@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pbanalysis.haroon.pro/sitemap.xml
