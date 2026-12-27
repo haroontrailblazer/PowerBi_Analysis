@@ -4,7 +4,7 @@ import {
 } from './data';
 import { bindTips, type Tip } from './tooltip';
 
-const ROW = 38;
+const ROW = 46;
 const PAGE = 10;
 const BINS = 10;
 const BIN = 500_000;
@@ -17,6 +17,8 @@ const COLUMNS: [SortKey, string][] = [
   ['comments', 'Comments'],
   ['rate', 'Rate'],
 ];
+
+const signed = (n: number) => (n >= 0 ? '+' : '−') + pct(Math.abs(n));
 
 const statsTip = (title: string, s: Stats): Tip => ({
   title,
@@ -50,15 +52,15 @@ export function mountExplorer(d: RawPosts): void {
     const { names } = d.dims[dim];
     const panel = $(`[data-panel="${dim}"]`, root);
     panel.innerHTML =
-      `<h3>${DIM_LABEL[dim]}</h3><div class="bars" style="height:${names.length * ROW}px">` +
+      `<h3>${DIM_LABEL[dim]}</h3><p class="lead"></p><div class="bars" style="height:${names.length * ROW}px">` +
       names
         .map(
           (n, g) =>
             `<button type="button" class="bar" data-dim="${dim}" data-g="${g}" data-tip="${dim}:${g}">` +
-            `<span>${esc(n)}</span><span class="track"><i></i></span><b></b></button>`,
+            `<span>${esc(n)}</span><span class="lane"><i></i></span><b></b></button>`,
         )
         .join('') +
-      `<div class="mean" hidden></div></div>`;
+      `<div class="mean"></div></div><p class="ticks"><span></span><span></span><span></span></p>`;
   }
 
   function render(): void {
@@ -68,7 +70,7 @@ export function mountExplorer(d: RawPosts): void {
     for (let i = 0; i < d.ids.length; i++) if (inSlice(i)) slice.push(i);
 
     renderSummary(all);
-    for (const dim of DIMS) renderBars(dim);
+    renderMarkers();
     renderHeat(all);
     renderHistogram();
     page = 0;
@@ -90,37 +92,65 @@ export function mountExplorer(d: RawPosts): void {
     );
     $('#chips').innerHTML = chips.length
       ? chips.join('') + '<button type="button" class="text" id="reset">Clear all</button>'
-      : '<p>All posts shown. Select any bar to filter every chart.</p>';
+      : '<p>All posts shown. Select any row to filter every chart.</p>';
     $('#status').textContent = `${int(all.posts)} posts match.`;
     for (const b of root.querySelectorAll<HTMLElement>('[data-metric]')) {
       b.setAttribute('aria-pressed', String(b.dataset.metric === metric));
     }
   }
 
-  function renderBars(dim: Dim): void {
-    const panel = $(`[data-panel="${dim}"]`, root);
-    // A chart ignores its own filter, so its other options stay comparable.
-    const stats = groupBy(d, dim, keep(dim));
-    const whole = total(d, keep(dim));
-    const values = stats.map((s) => measure(s, metric));
-    const max = Math.max(...values) || 1;
-    const rank = values.map((_, g) => g).sort((a, b) => values[b]! - values[a]!);
-    for (const bar of panel.querySelectorAll<HTMLElement>('.bar')) {
-      const g = Number(bar.dataset.g);
-      const label = stats[g]!.posts ? format(values[g]!, metric) : 'None';
-      const on = picked[dim].has(g);
-      bar.style.transform = `translateY(${rank.indexOf(g) * ROW}px)`;
-      bar.classList.toggle('off', picked[dim].size > 0 && !on);
-      bar.setAttribute('aria-pressed', String(on));
-      bar.setAttribute('aria-label', `${d.dims[dim].names[g]}: ${label}, ${METRIC_LABEL[metric].toLowerCase()}`);
-      $('i', bar).style.width = `${(values[g]! / max) * 100}%`;
-      $('b', bar).textContent = label;
-      tips.set(`${dim}:${g}`, statsTip(d.dims[dim].names[g]!, stats[g]!));
+  /**
+   * Each marker shows distance from the average, not size from zero, so small
+   * differences stay visible. All five charts share one scale.
+   */
+  function renderMarkers(): void {
+    const charts = DIMS.map((dim) => {
+      // A chart ignores its own filter, so its other options stay comparable.
+      const stats = groupBy(d, dim, keep(dim));
+      const whole = total(d, keep(dim));
+      const filled = stats.filter((s) => s.posts).length || 1;
+      const mean = measure(whole, metric) / (metric === 'views' || metric === 'posts' ? filled : 1);
+      const diff = stats.map((s) => (s.posts && mean ? measure(s, metric) / mean - 1 : 0));
+      return { dim, stats, mean, diff };
+    });
+    const widest = Math.max(...charts.flatMap((c) => c.diff.map(Math.abs)));
+    const scale = [0.05, 0.1, 0.2, 0.3, 0.5, 1].find((s) => widest <= s) ?? Math.ceil(widest);
+
+    for (const { dim, stats, mean, diff } of charts) {
+      const panel = $(`[data-panel="${dim}"]`, root);
+      const { names } = d.dims[dim];
+      const rank = names.map((_, g) => g).sort((a, b) => Number(!!stats[b]!.posts) - Number(!!stats[a]!.posts) || diff[b]! - diff[a]!);
+      const leader = rank[0]!;
+      const lead = $('.lead', panel);
+      const gain = document.createElement('em');
+      gain.textContent = signed(diff[leader]!);
+      if (stats[leader]!.posts) lead.replaceChildren(`${names[leader]} `, gain);
+      else lead.textContent = 'No posts';
+      for (const bar of panel.querySelectorAll<HTMLElement>('.bar')) {
+        const g = Number(bar.dataset.g);
+        const has = stats[g]!.posts > 0;
+        const label = has ? format(measure(stats[g]!, metric), metric) : 'None';
+        const on = picked[dim].has(g);
+        const at = diff[g]! / scale;
+        bar.style.transform = `translateY(${rank.indexOf(g) * ROW}px)`;
+        bar.classList.toggle('off', picked[dim].size > 0 && !on);
+        bar.classList.toggle('under', at < 0);
+        bar.setAttribute('aria-pressed', String(on));
+        bar.setAttribute('aria-label', `${names[g]}: ${label}, ${METRIC_LABEL[metric].toLowerCase()}${has ? `, ${signed(diff[g]!)} against the average` : ''}`);
+        const mark = $('i', bar);
+        mark.hidden = !has;
+        mark.style.left = `${50 + Math.min(0, at) * 50}%`;
+        mark.style.width = `${Math.abs(at) * 50}%`;
+        $('b', bar).textContent = label;
+        const tip = statsTip(names[g]!, stats[g]!);
+        if (has) tip.rows.unshift([signed(diff[g]!), 'against the average']);
+        tips.set(`${dim}:${g}`, tip);
+      }
+      const ticks = panel.querySelectorAll('.ticks span');
+      ticks[0]!.textContent = `−${scale * 100}%`;
+      ticks[1]!.textContent = `Average ${format(mean, metric)}`;
+      ticks[2]!.textContent = `+${scale * 100}%`;
     }
-    const mean = $('.mean', panel);
-    const averaged = metric === 'avg' || metric === 'rate';
-    mean.hidden = !averaged || !whole.posts;
-    mean.style.setProperty('--at', String(measure(whole, metric) / max));
   }
 
   function renderHeat(all: Stats): void {

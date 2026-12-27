@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Haroon K M" />
   <meta name="description" content="A Power BI dashboard analysing 5,000 viral social-media posts — key engagement metrics and audience insights across platforms, regions, formats and hashtags." />
-  <meta name="theme-color" content="#c8001a" />
+  <meta name="theme-color" content="#ffffff" />
 
   <!-- Open Graph / social share -->
   <meta property="og:type" content="website" />
@@ -35,26 +35,26 @@
       <a class="btn small" href="source/Users_Analysis_redesign.pbix" download><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> Get the file</a>
     </nav>
     <div class="intro">
-      <h1>5,000 viral posts. <span>No winning formula.</span></h1>
+      <h1>5,000 viral posts. <em>No winning formula.</em></h1>
       <div>
-        <p>A Power BI analysis of viral social media posts across four platforms, eight regions, six formats and ten hashtags. Each dot below is one post.</p>
+        <p>A Power BI analysis of viral social media posts across four platforms, eight regions, six formats and ten hashtags. See how little separates the best from the rest.</p>
         <div class="actions"><a class="btn" href="#explore">Explore the data</a><a class="btn line" href="https://github.com/haroontrailblazer/PowerBi_Analysis">View on GitHub</a></div>
       </div>
     </div>
-    <div class="switch" role="group" aria-label="Arrange the dots by"><button type="button" data-view="platform" aria-pressed="true">Platform</button><button type="button" data-view="format" aria-pressed="false">Format</button><button type="button" data-view="region" aria-pressed="false">Region</button><button type="button" data-view="hashtag" aria-pressed="false">Hashtag</button><button type="button" data-view="scatter" aria-pressed="false">Views vs likes</button></div>
-    <canvas id="field" role="img" aria-label="One dot for each of 5,000 posts"></canvas>
-    <div class="caption"><p id="field-caption" aria-live="polite">Loading 5,000 posts…</p><p class="key"><span><i></i>Above average views</span><span><i class="low"></i>Below</span></p></div>
+    <div class="switch" role="group" aria-label="Arrange the dots by"><button type="button" data-view="all" aria-pressed="true">All 5,000</button><button type="button" data-view="platform" aria-pressed="false">Platform</button><button type="button" data-view="format" aria-pressed="false">Format</button><button type="button" data-view="region" aria-pressed="false">Region</button><button type="button" data-view="hashtag" aria-pressed="false">Hashtag</button></div>
+    <canvas id="field" role="img" aria-label="One dot for every 10 posts"></canvas>
+    <div class="caption"><p id="field-caption" aria-live="polite">Loading 5,000 posts…</p><p class="key"><span><i></i>Above average views</span><span><i class="low"></i>Below average</span></p></div>
   </header>
 
   <main id="main">
     <section class="totals" aria-labelledby="totals-title">
-      <h2 id="totals-title">12.47 billion views became 1.63 billion interactions</h2>
+      <h2 id="totals-title">12.47 billion views became <em>1.63 billion interactions</em></h2>
       <p>That is an engagement rate of 13.1%: likes, shares and comments as a share of views. Likes do most of the work.</p>
       <div id="mix"></div>
     </section>
 
     <section id="explore" aria-labelledby="explore-title">
-      <div class="title"><h2 id="explore-title">Try to find a winner</h2><p>Pick any platform, format, region or hashtag. Every chart responds. Dashed lines mark the average.</p></div>
+      <div class="title"><h2 id="explore-title">Try to find <em>a winner</em></h2><p>Markers show how far each option lands above or below the average. Select any row and every chart responds.</p></div>
       <div class="toolbar">
         <div class="switch" role="group" aria-label="Measure"><button type="button" data-metric="avg">Average views</button><button type="button" data-metric="views">Total views</button><button type="button" data-metric="rate">Engagement rate</button><button type="button" data-metric="posts">Posts</button></div>
         <div id="chips"></div>
@@ -79,7 +79,7 @@
     </section>
 
     <section id="findings" aria-labelledby="findings-title">
-      <div class="title"><h2 id="findings-title">Reach comes from volume, not virality</h2><p>Switching platform, format, region or hashtag moves average views by less than 8%. Single posts vary far more than that. Totals mostly reflect how often each channel posts.</p></div>
+      <div class="title"><h2 id="findings-title">Reach comes from volume, <em>not virality</em></h2><p>Switching platform, format, region or hashtag moves average views by less than 8%. Single posts vary far more than that. Totals mostly reflect how often each channel posts.</p></div>
       <div id="ranges"></div>
       <p class="axis"><span>0 views</span><span>5M views</span></p>
       <div class="findings">
@@ -90,7 +90,7 @@
     </section>
 
     <section id="report" aria-labelledby="report-title">
-      <div class="title"><h2 id="report-title">The Power BI report, page by page</h2><p>Three pages, read from the top down. Download the file to use every chart in Power BI Desktop.</p></div>
+      <div class="title"><h2 id="report-title">The Power BI report, <em>page by page</em></h2><p>Three pages, read from the top down. Download the file to use every chart in Power BI Desktop.</p></div>
       <div class="viewer">
         <div role="tablist" aria-label="Report pages">
           <button type="button" role="tab" id="tab-1" aria-controls="sheet"><strong>The numbers</strong><span>Headline totals, views by platform and region, and the engagement-level split.</span></button>

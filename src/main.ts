@@ -1,5 +1,6 @@
 import '@fontsource-variable/geist/wght.css';
 import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
 import './style.css';
 import { $ } from './data';
 
