@@ -210,6 +210,11 @@ footer small { display: block; margin-top: 56px; font-size: 14px; color: #b8aaa7
 #tip dd { grid-column: 1; font-weight: 700; text-align: right; }
 #tip dl { grid-auto-flow: dense; }
 
+/* Narrow columns: let the axis labels run past the lane so they never touch. */
+@media (max-width: 1360px) {
+  .ticks { margin-inline: 60px 28px; }
+}
+
 @media (max-width: 960px) {
   .intro, .title, .pair, .viewer, .data { grid-template-columns: minmax(0, 1fr); }
   .panels, .findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
